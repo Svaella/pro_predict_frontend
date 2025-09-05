@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Predicción de Precio de Inmueble</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+   
+  <div class="container">
+
+    <a href="index.html" class="btn-top">
+      Volver
+    </a>
+
+
+
+    <h1>Calcula el Precio de tu Inmueble</h1>
+    <div class="form-grid">
+      <div class="form-item">
+        <label>🏠 Área Construida (m²)</label>
+        <input type="number" id="areaConstruida" placeholder="Ej. 120" />
+      </div>
+      <div class="form-item">
+        <label>📐 Área Total (m²)</label>
+        <input type="number" id="areaTotal" placeholder="Ej. 200" />
+      </div>
+      <div class="form-item">
+        <label>🛏 Dormitorios</label>
+        <input type="number" id="dormitorios" placeholder="Ej. 3" />
+      </div>
+      <div class="form-item">
+        <label>🚿 Baños</label>
+        <input type="number" id="banos" placeholder="Ej. 2" />
+      </div>
+      <div class="form-item">
+        <label>🚗 Cocheras</label>
+        <input type="number" id="cocheras" placeholder="Ej. 1" />
+      </div>
+      <div class="form-item">
+        <label>📅 Antigüedad (años)</label>
+        <input type="number" id="antiguedad" placeholder="Ej. 5" />
+      </div>
+      <div class="form-item">
+        <label>📋 Estado del Inmueble</label>
+        <select id="estado">
+          <option value="Nuevo">Nuevo</option>
+          <option value="Usado">Usado</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>🏡 Tipo de Inmueble</label>
+        <select id="tipo">
+          <option value="Casa">Casa</option>
+          <option value="Departamento">Departamento</option>
+          <option value="Terreno">Terreno</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label>🌎 Provincia</label>
+        <select id="provincia" onchange="cargarDistritos()">
+            <option value="">Seleccione una provincia</option>
+            <option value="Lima">Lima</option>
+            <option value="Callao">Callao</option>
+            <option value="Lambayeque">Lambayeque</option>
+            <option value="Piura">Piura</option>
+            <option value="Ica">Ica</option>
+            <option value="LaLibertad">La Libertad</option>
+            <option value="Arequipa">Arequipa</option>
+            <option value="Cusco">Cusco</option>
+            <option value="Ancash">Ancash</option>
+            <option value="Junin">Junín</option>
+            <option value="Cajamarca">Cajamarca</option>
+            <option value="Loreto">Loreto</option>
+            <option value="Tacna">Tacna</option>
+            <option value="Tumbes">Tumbes</option>
+            <option value="Huanuco">Huánuco</option>
+            <option value="Pasco">Pasco</option>
+            <option value="Ucayali">Ucayali</option>
+            <option value="SanMartin">San Martín</option>
+            <option value="Apurimac">Apurímac</option>
+            <option value="Ayacucho">Ayacucho</option>
+            <option value="MadreDeDios">Madre de Dios</option>
+            <option value="Puno">Puno</option>
+        </select>
+        </div>
+
+
+<div class="form-item">
+    <label>📍 Distrito</label>
+    <select id="distrito">
+        <option value="">Seleccione un distrito</option>
+    </select>
+</div>
+
+    </div>
+    <h2>Amenidades</h2>
+    <div class="amenities-grid">
+      <label class="amenity-card">
+        <input type="checkbox" id="piscina" />
+        🏊 Piscina
+      </label>
+      <label class="amenity-card">
+        <input type="checkbox" id="gimnasio" />
+        💪 Gimnasio
+      </label>
+      <label class="amenity-card">
+        <input type="checkbox" id="sauna" />
+        🧖 Sauna
+      </label>
+      <label class="amenity-card">
+        <input type="checkbox" id="jacuzzi" />
+        🛁 Jacuzzi
+      </label>
+      <label class="amenity-card">
+        <input type="checkbox" id="sotano" />
+        🏢 Sótano
+      </label>
+      <label class="amenity-card">
+        <input type="checkbox" id="closet" />
+        🚪 Walking Closet
+      </label>
+    </div>
+    <button onclick="estimarPrecio()">Estimar Precio</button>
+    <div class="result" id="resultado"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
